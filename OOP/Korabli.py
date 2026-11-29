@@ -10,8 +10,10 @@ class Voeni(Korabli):
     def __init__(self, model, pushka):
         super().__init__(model)
         self.pushka = pushka
-    # def __str__(self):
-    #     return "\n Модель: {model}, оружие: {pushka}".format(model = self.__model, pushka = self.__pushka)
+
+    def __str__(self):
+        return "{}, оружие: {pushka}".format(super().__str__(), pushka=self.pushka)
+
     def strelyat(self):
         print("\n БАБАХ!!! КОРАБЛЬ АТТАКОВАЛ С ПОМОЩЬЮ:", self.pushka)
 
