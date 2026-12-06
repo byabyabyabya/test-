@@ -11,9 +11,9 @@ class Voeni(Korabli):
         super().__init__(model)
         self.pushka = pushka
     def __str__(self):
-        return f"{super().__str__()}, оружие: {self.pushka}"
+        return "{}, оружие: {pushka}".format(super().__str__(), pushka=self.pushka)
     def strelyat(self):
-        print("\n БАБАХ!!! КОРАБЛЬ АТТАКОВАЛ С ПОМОЩЬЮ:", self.pushka)
+        print("\n БАБАХ!!! КОРАБЛЬ АТАКОВАЛ С ПОМОЩЬЮ:", self.pushka)
 
 class Gruzovoi(Korabli):
     def __init__(self, model):
