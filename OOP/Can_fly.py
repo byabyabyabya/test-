@@ -3,6 +3,11 @@ class Can_fly:
         self.__name = name
         self.visota = 0
         self.skorost = 0
+
+    # Имя записано в Can_fly. Здесь Python знает, как найти это поле.
+    def get_name(self):
+        return self.__name
+
     def vzlet(self):
         pass
     def letet(self):
@@ -12,25 +17,25 @@ class Can_fly:
         self.visota = 0
 class Babochka(Can_fly):
     def vzlet(self):
-        if (self.sorost == 0 and self.visota == 0):
+        if (self.skorost == 0 and self.visota == 0):
             self.skorost= int(input("Введите скорость: "))       
             self.visota= int(input("Введите высоту: ")) 
             if (self.skorost <= 0 or self.visota <= 0):
                 print("Ошибка. неверная скорость или высота")
                 super().prizemlitsa()
             else:
-                print(f'{self.__name} взлетел(а). скорость: {self.skorost}, Высота: {self.visota}')
+                print(f'{self.get_name()} взлетел(а). скорость: {self.skorost}, Высота: {self.visota}')
         else:
-            print(f'{self.__name} уже летит')
+            print(f'{self.get_name()} уже летит')
     def letet(self):
-        if (self.scorost == 0 and self.visota == 0):
-            print(f'{self.__name} не взлетел(а)')
+        if (self.skorost == 0 and self.visota == 0):
+            print(f'{self.get_name()} не взлетел(а)')
         else:
-            print(f'{self.__name} летит...')
+            print(f'{self.get_name()} летит...')
     def prizemlitsa(self):
         super().prizemlitsa()
-        print(f'{self.__name} прриземлился(приземлилась)')
-class Raketa:
+        print(f'{self.get_name()} приземлился(приземлилась)')
+class Raketa(Can_fly):
     def vzlet(self):
         if (self.skorost == 0 and self.visota == 0):
             self.skorost= int(input("Введите скорость: "))       
@@ -39,21 +44,21 @@ class Raketa:
                 print("Ошибка. неверная скорость или высота")
                 super().prizemlitsa()
             else:
-                print(f'Ракета {self.__name} взлетела. скорость: {self.skorost}, Высота: {self.visota}')
+                print(f'Ракета {self.get_name()} взлетела. скорость: {self.skorost}, Высота: {self.visota}')
         else:
-            print(f'{self.__name} уже летит')
+            print(f'{self.get_name()} уже летит')
     def letet(self):
         if (self.skorost == 0 and self.visota == 0):
-            print(f'{self.__name} не взлетела')
+            print(f'{self.get_name()} не взлетела')
         else:
-            print(f'{self.__name} летит...')
+            print(f'{self.get_name()} летит...')
     def prizemlitsa(self):
         super().prizemlitsa()
-        print(f'{self.__name} приземлилась')
+        print(f'{self.get_name()} приземлилась')
         self.vzriv()
     def vzriv(self):
         super().prizemlitsa()
-        print(f"БАБАХ!!! {self.__name} взорвалась")
+        print(f"БАБАХ!!! {self.get_name()} взорвалась")
 babochka1 = Babochka("Бабочка Маша", 0, 0)
 babochka1.vzlet()
 babochka1.letet()
